@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>В… Щепки! · KTM 300 EXC</title>
+<meta name="description" content="Заезд по стадиону В… Щепки! на KTM 300 EXC. 17 секций и тренировки с сенсорным управлением.">
+<meta name="theme-color" content="#111c23">
+<meta property="og:type" content="website"><meta property="og:title" content="В… Щепки! · KTM 300 EXC">
+<meta property="og:description" content="Пройди 17 секций на эндуро в браузере телефона.">
+<meta property="og:url" content="https://mi6art.github.io/shchepki-ktm/">
+<meta property="og:image" content="https://mi6art.github.io/shchepki-ktm/cover.jpg">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="icon.svg"><style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+:root{--accent:#ff9e59;--dark:#101c23ed;--edge:clamp(14px,2.4vw,42px)}
+body{margin:0;background:#15191b;color:white;overflow:hidden;font:600 15px "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}main,main>canvas,#hud,#veil,#load{position:fixed;inset:0;width:100%;height:100%}
+#hud{pointer-events:none;background:linear-gradient(#04091255,transparent 25%,transparent 73%,#08090985)}
+button{cursor:pointer;pointer-events:auto;font:inherit;border:none;background:var(--dark);color:white;border-radius:6px;min-height:38px;padding:0 13px}
+button:focus-visible,button:hover{outline:2px solid white;outline-offset:1px}
+button.on,.primary,kbd{background:var(--accent);color:#161715}
+#lap,#nav,#dial,#tools,#prompt,#hint,#keys,#pad{position:absolute}
+#lap{left:var(--edge);top:var(--edge);background:var(--dark);padding:14px 19px 15px;border-radius:6px;width:272px;border-top:3px solid var(--accent)}
+.logo{display:flex;align-items:center;font:bold italic 17px Arial;letter-spacing:-.4px}
+.logo:before{content:'';margin-right:9px;width:28px;height:16px;transform:skew(-13deg);background:repeating-conic-gradient(var(--accent) 0 25%,transparent 25% 50%) 0 0/10px 10px}
+.logo small{font:700 10px 'Segoe UI',sans-serif;letter-spacing:1.9px;color:#c7cace;margin-left:auto}
+#timer{font:bold 39px/1.26 Consolas,monospace;letter-spacing:-1.6px}
+#counts{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#c6cacf}
+#count{color:var(--accent)}#section{font-size:15px;margin-top:3px}
+#bars,#rpm{display:flex;gap:3px;margin:6px 0 12px}
+#bars i,#rpm i{background:#ffffff49;flex:1;height:4px}
+#bars .done,#rpm .done{background:var(--accent)}#bars .next{background:white}
+#nav,#tools{right:var(--edge);display:flex;gap:6px}
+#nav{top:var(--edge);background:var(--dark);border-radius:6px;width:246px;padding:9px}
+#map{width:100%;height:auto}#tools{top:calc(var(--edge) + 99px)}#tools button{font-size:13px;padding:0 11px}
+#tools svg{width:18px;height:18px;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#dial{left:var(--edge);bottom:var(--edge);width:174px;text-shadow:0 2px 6px #0009}
+#speed{font:italic 900 68px/.97 Arial;letter-spacing:-4px;margin-right:8px}#dial span{font:bold italic 14px Arial}
+#rpm{transform:skew(-21deg);margin:7px 0}#rpm i{height:10px}#rpm .red{background:#ff5729}
+#best{font-size:13px}#prompt,#hint,#keys{left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px}
+#prompt,#hint{background:var(--dark);border-radius:6px;padding:10px 16px;font-size:16px}
+#prompt{top:9%;bottom:auto;font-size:17px}#hint{top:8%;color:var(--accent)}
+#keys{bottom:var(--edge);font-size:13px;gap:12px;background:#11171ad9;padding:9px 16px;border-radius:6px}
+kbd{display:inline-block;font:700 13px Arial;padding:5px 8px;min-width:24px;text-align:center;border-radius:4px}#keys kbd{background:#ffffff26;color:white;margin-right:4px}
+#load,#veil{display:grid;place-items:center;background:#10131584;backdrop-filter:blur(4px);text-align:center}
+
+#load div{max-width:90%;font-size:19px}#load .logo{justify-content:center;font-size:29px;margin-bottom:12px}
+article{width:min(90vw,355px);padding:26px;background:#151b20f7;border-radius:9px;border-top:4px solid var(--accent)}
+h1{font:italic 900 29px Arial;margin:0}p{line-height:1.6;font-size:15px;color:#d9dcdf;white-space:pre-line}
+article button{width:100%;margin-top:7px;background:#ffffff13;min-height:43px}
+@media(max-width:980px){#keys{left:auto;right:var(--edge);transform:none;gap:7px}#keys span:last-child{display:none}#hint,#prompt{top:30%}}
+#info{font-size:13px;font-weight:700;margin:5px 0;color:var(--accent)}
+#practice{width:100%;margin-top:11px;background:#ffffff1a;min-height:32px;font-size:13px;text-align:left;padding:0 10px}
+#practice:after{content:"↗";float:right;color:var(--accent)}
+#tools{justify-content:end}#tools button{font-size:12px}
+#state{position:absolute;right:var(--edge);bottom:var(--edge);font-size:13px;font-weight:bold;background:var(--dark);padding:10px 12px;border-left:3px solid var(--accent)}
+#keys{font-size:12px;gap:8px}article{width:min(94vw,410px);max-height:94dvh;overflow-y:auto;scrollbar-width:thin}article,article *{touch-action:pan-y}
+article p{font-size:14px;line-height:1.55}#selector{padding-top:16px;margin-top:16px;border-top:1px solid #fff3}
+label{font-size:11px;letter-spacing:1.6px;color:var(--accent)}
+select{display:block;width:100%;font:600 14px 'Segoe UI',sans-serif;color:white;background:#2c333b;border:1px solid #ffffff33;border-radius:4px;padding:10px;margin-top:8px}
+#train{color:var(--accent)}#hint{white-space:normal;text-align:center;max-width:calc(100vw - 600px);width:max-content}
+@media(max-width:1320px){#keys span:nth-last-child(-n+2){display:none}#state{bottom:calc(var(--edge) + 60px)}}
+@media(max-width:1040px){#hint,#prompt{top:31%;max-width:90vw}}
+@media(max-width:1070px){#keys{display:none}}
+#pad,.mobileMenu{display:none}
+@media(any-pointer:coarse),(max-width:740px){
+ :root{--bottom:max(15px,env(safe-area-inset-bottom));--left:max(19px,env(safe-area-inset-left));--right:max(19px,env(safe-area-inset-right));--top:max(12px,env(safe-area-inset-top));--stick:clamp(126px,min(41vw,40dvh),184px);--lever:clamp(112px,37dvh,177px);--width:clamp(76px,11vw,98px)}
+ body{overscroll-behavior:none;-webkit-touch-callout:none}
+ #keys,#best{display:none}
+ #pad{display:block;position:absolute;inset:0;pointer-events:none}
+ #stick,#throttle,#frontBrake,#aux button{pointer-events:auto;touch-action:none;outline:0;box-shadow:0 3px 14px #0004,inset 0 0 0 1px #ffffff42}
+ #stick *,#throttle *{pointer-events:none}
+ #stick{position:absolute;left:var(--left);bottom:calc(var(--bottom) + 10px);width:var(--stick);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#13191d74 0 44%,#101418c9 45%);border:1.5px solid #fffc;display:grid;place-items:center}
+ #stick:before,#stick:after{content:'';position:absolute;inset:31% 49.5%;background:#fffa}
+ #stick:after{transform:rotate(90deg)}
+ #stick i{position:absolute;width:37%;height:37%;top:calc(31.5% + var(--dy));left:calc(31.5% + var(--dx));border:2px solid #ffffffe6;border-radius:50%;box-shadow:0 3px 9px #0009,inset 0 0 0 4px #2227;background:radial-gradient(circle at 50% 35%,#535b60,#161d23);z-index:2}
+ #stick.pressed i{background:var(--accent);border-color:#fff1b1}
+ #stick span,#stick b{position:absolute;font:bold 10px Arial;letter-spacing:.8px}
+ #stick span:first-child{top:10%}#stick span:nth-child(2){bottom:10%}
+ #stick b{font-size:21px;color:#ffdf62}
+ #stick b:nth-child(3){left:8%}#stick b:nth-child(4){right:8%}
+ #pedals{position:absolute;right:var(--right);bottom:var(--bottom);width:var(--width);display:grid;gap:8px}
+ #throttle{height:var(--lever);position:relative;background:#0d1219be;border-radius:19px;border:1px solid #fff9}
+ #throttle:before{content:'';position:absolute;inset:19px 9px;background:repeating-linear-gradient(to top,#fff8 0 1px,transparent 1px 10%);mask:linear-gradient(to right,#000 17%,transparent 17% 83%,#000 83%)}
+ #throttle strong{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#101519dc;color:white;border-radius:6px;padding:5px 8px;letter-spacing:.4px;font:bold 12px Arial}
+ #percent{color:var(--accent)}
+ #throttle em{position:absolute;top:13%;font:900 23px Arial;left:50%;transform:translateX(-50%);color:var(--accent)}
+ #throttle i{position:absolute;inset:20px 34%;border-radius:8px;background:#ffffff1a}
+ #throttle i:before{content:'';position:absolute;inset:0;background:#ffdc35aa;transform-origin:bottom;transform:scaleY(var(--gas));border-radius:7px}
+ #throttle i:after{content:'';position:absolute;width:230%;left:-65%;bottom:calc(var(--gas)*100% - 13px);height:26px;border-radius:9px;box-shadow:0 2px 6px #0008,inset 0 0 0 1px #fff7;background:linear-gradient(#604f0a,#604f0a) center/43% 2px no-repeat,var(--accent)}
+ #frontBrake{background:#841f19e8;border:1px solid #ffb6a4;color:white;font:800 12px Arial;border-radius:13px;height:49px;min-height:44px;padding:0}
+ #frontBrake.pressed,#frontBrake.sliding{background:#fe5239}
+ #aux{position:absolute;bottom:var(--bottom);right:calc(var(--right) + var(--width) + 8px);display:grid;gap:5px}
+ #aux button{padding:0 4px;width:78px;font-size:12px;min-height:42px}
+ #aux .pressed{color:#171717;background:var(--accent)}
+ #lap{left:var(--left);top:var(--top);transform:none;padding:8px 11px;width:184px}
+ #lap .logo{font-size:13px}#lap small{font-size:8px;letter-spacing:1px}
+ #timer{font-size:27px}#bars{margin:3px 0 6px}#counts{font-size:10px}#section{font-size:12px}
+ #practice{margin-top:7px;font-size:12px}
+ #nav{top:var(--top);right:var(--right);width:190px;padding:6px;transform:none}
+ #tools{right:var(--right);top:calc(var(--top) + 72px);max-width:240px;gap:5px;flex-wrap:wrap}
+ #tools button{padding:0 10px;min-height:38px;outline:none}
+ #hint,#prompt{top:calc(var(--top) + 18px);bottom:auto;max-width:calc(100vw - 460px);width:max-content;text-align:center;white-space:normal;padding:8px 10px;font-size:13px}
+ #dial{left:calc(var(--left) + 4px);bottom:calc(var(--bottom) + var(--stick) + 20px);width:119px;transform:none}
+ #speed{font-size:39px;letter-spacing:-2px}#dial span{font-size:11px}#rpm{margin:3px 0}#rpm i{height:5px}#info{font-size:11px}
+ #state{left:50%;right:auto;transform:translateX(-50%);bottom:var(--bottom);font-size:12px;white-space:nowrap}
+ .mobileMenu{display:block}#options{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;letter-spacing:0;padding:8px}
+ #extraControls{accent-color:var(--accent);width:21px;height:21px}
+}
+@media(max-width:620px){
+ :root{--left:max(12px,env(safe-area-inset-left));--right:max(12px,env(safe-area-inset-right));--stick:clamp(108px,39vw,158px)}
+ #lap{width:47vw}#nav{width:43vw}#tools{max-width:44vw;top:calc(var(--top) + 15vw + 15px)}
+ #tools button{padding:0 8px;min-height:35px}
+ #hint,#prompt{top:calc(var(--top) + 163px);max-width:95vw}
+ #state{bottom:calc(var(--bottom) + var(--lever) + 93px);left:auto;right:var(--right);transform:none}
+ #aux button{width:clamp(64px,18vw,78px);font-size:11px}
+ #lap .logo small{display:none}
+}
+@media(max-height:520px) and (orientation:landscape){
+ :root{--top:max(8px,env(safe-area-inset-top));--bottom:max(10px,env(safe-area-inset-bottom));--stick:clamp(106px,39dvh,168px)}
+ #lap{width:188px;padding:6px 9px}#lap .logo,#nav,#info{display:none}
+ #tools{top:var(--top);max-width:213px}
+ #hint,#prompt{top:var(--top);max-width:min(38vw,calc(100vw - 430px));font-size:12px}
+ #dial{left:calc(var(--left) + 9px);bottom:calc(var(--bottom) + var(--stick) + 14px)}
+ #frontBrake{height:44px}
+ #state{bottom:var(--bottom);left:50%;right:auto;transform:translateX(-50%)}
+ #stick{bottom:calc(var(--bottom) + 4px)}
+ #timer{font-size:22px}
+ #practice{margin-top:4px;min-height:30px}
+ #tools button{padding:0 8px}
+ #speed{font-size:32px}
+ #rpm{display:none}
+ article{padding:14px 20px}
+}
+@media(max-height:520px) and (max-width:720px) and (orientation:landscape){
+ #hint,#prompt{max-width:max(142px,calc(100vw - 416px));top:calc(var(--top) + 46px);font-size:11px;padding:5px}
+ #dial{bottom:calc(var(--bottom) + var(--stick) + 8px)}
+}
+@media(max-width:370px){
+ #lap{width:48vw;padding:6px}
+ #toGo{display:none}
+ #counts{font-size:9px}
+ #section{font-size:11px}
+ #practice{padding:0 4px;font-size:11px}
+ #tools{gap:3px}
+ #tools button{padding:0 6px}
+}
+@media(max-height:350px) and (orientation:landscape){
+ #lap{padding:4px 8px}#section{font-size:11px}#counts{font-size:9px}
+ #bars{margin:2px 0 3px}#dial{bottom:calc(var(--bottom) + var(--stick) + 6px)}
+ #speed{font-size:27px}
+}
+/* Keep the start signal above the rider. */
+@media(min-width:741px) and (min-height:521px) and (orientation:landscape){#prompt{top:4%}}
+@media(min-width:741px) and (max-width:980px) and (pointer:fine) and (orientation:landscape){#prompt{top:3%;left:52%;font-size:13px}}
+@media(orientation:landscape) and (max-height:300px){#prompt b{display:none}#tools button{min-height:34px}}
+@media(max-width:359px) and (orientation:portrait){#prompt b{display:none}}
+@media(orientation:portrait) and (max-height:720px){#prompt b{display:none}}
+@media(min-width:621px) and (orientation:portrait) and (max-width:980px){#prompt{top:4%;font-size:13px}}
+
+#lap{border-top-color:#ff641e}
+#lap .logo small{letter-spacing:.3px;color:#ffab70;font-style:italic}
+#prompt{flex-direction:column;gap:3px;padding:8px 14px;box-shadow:0 2px 6px #0002}
+#prompt b{font:italic 900 1.12em Arial;color:#ffac70;letter-spacing:.2px}
+#prompt span{display:flex;align-items:center;gap:6px}
+#throttle i:before{background:#ff6327bb}
+#throttle i:after{background:linear-gradient(#763921,#763921) center/43% 2px no-repeat,#ff752d}
+#tools button:focus-visible,#pad button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#load{display:flex;align-items:end;justify-content:start;padding:max(6vh,24px) max(env(safe-area-inset-left),6vw);background:linear-gradient(10deg,#0b161de8,transparent 58%),linear-gradient(90deg,#0b141a7a,transparent 65%),url(cover.jpg) center/cover no-repeat;backdrop-filter:none;text-align:left}
+#load>div{width:min(380px,86vw);max-width:100%;font-size:clamp(13px,1.9vw,18px)}
+#load .logo{justify-content:flex-start;font-size:clamp(17px,2.1vw,25px);margin:0 0 6px}
+#load .logo:before{background:repeating-conic-gradient(#ff6818 0 25%,transparent 25% 50%) 0 0/10px 10px}
+#load h1{font:italic 1000 clamp(36px,6.6vw,76px)/1 Arial;letter-spacing:-.05em;white-space:nowrap;margin:0 0 18px}
+#load progress{display:block;width:100%;height:6px;margin:12px 0 0;accent-color:#ff7026;border:none;border-radius:4px;overflow:hidden;background:#fff3}
+#load progress::-webkit-progress-bar{background:#fff3}
+#load progress::-webkit-progress-value{background:#ff7026}
+#retry{margin-top:12px;display:block;background:#ff782f;color:#151c20}
+@media (orientation:portrait){
+ #load{background-position:54% center}
+ #prompt{top:calc(var(--top,10px) + 164px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #prompt{padding:5px 11px}
+ #load{padding-bottom:6dvh}
+}
+@media(max-height:520px) and (max-width:720px) and (orientation:landscape){
+ #prompt{top:var(--top);max-width:calc(100vw - 407px);padding:4px 6px}
+}
+</style></head>
+<body><main></main>
+<div id="hud" hidden>
+<section id="lap"><div class="logo">В… ЩЕПКИ!<small>KTM 300 EXC</small></div>
+<div id="timer">00:00.00</div><div id="bars"></div>
+<div id="counts"><span id="count"></span><span id="toGo"></span></div>
+<div id="section"></div><button id="practice">Выбрать тренировку</button></section>
+<div id="nav"><canvas width="540" height="164" id="map"></canvas></div>
+<div id="tools">
+<button id="assist" title="Подруливание по линии без помощи с газом и тормозом">Руль +</button>
+<button id="cam" data-view="0" aria-label="Сменить камеру" title="Камера (C)"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button id="audio" aria-label="Звук двигателя" title="Звук (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM17 8q4 4 0 8M20 5q6 7 0 14"/></svg></button>
+<button id="pause" aria-label="Пауза" title="Пауза (Esc)"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M7 5v14M17 5v14"/></svg></button></div>
+<div id="hint" hidden></div>
+<div id="dial"><b id="speed">0</b><span>км/ч</span><div id="rpm"></div><div id="info"></div><div id="best"></div></div>
+<div id="prompt"></div>
+<div id="state" hidden></div><div id="keys"><span><kbd>W</kbd>Газ</span><span><kbd>Shift</kbd>Малый газ</span><span><kbd>A</kbd><kbd>D</kbd>Руль</span><span><kbd>S</kbd>Тормоз</span><span><kbd>Пробел</kbd>Вес назад</span><span><kbd>F</kbd>Вперёд</span><span><kbd>E</kbd>Сцепление</span><span><kbd>R</kbd>Повтор</span><span><kbd>Esc</kbd>Меню</span></div>
+<div id="pad">
+ <div id="stick" role="group" aria-label="Руль и перенос веса"><span>ВПЕРЁД</span><span>НАЗАД</span><b>‹</b><b>›</b><i></i></div>
+ <div id="pedals">
+  <div id="throttle" role="slider" aria-orientation="vertical" aria-label="Газ" aria-valuemin="0" aria-valuemax="100"><strong>ГАЗ <span id="percent">0%</span></strong><em>↑</em><i></i></div>
+  <button id="frontBrake" data-drive="brake">ТОРМОЗ</button>
+ </div>
+ <div id="aux" hidden><button data-drive="clutch">Сцепл.</button><button data-drive="rearBrake">Задн. торм.</button><button data-drive="back">Откат</button></div>
+</div>
+</div>
+<div id="veil" hidden><article><h1></h1><p></p><div class="mobileMenu" id="mobileMenu" hidden><label id="options"><input id="extraControls" type="checkbox">Дополнительные кнопки</label><button id="recover">Повторить секцию</button></div><button id="resume" class="primary"></button><button id="again">Весь стадион со старта</button><div id="selector"><label for="course">ТРЕНИРОВКА СЕКЦИИ</label><select id="course"></select><button id="train">Начать тренировку</button></div></article></div>
+<div id="load"><div><div class="logo">В… ЩЕПКИ!</div><h1>KTM 300 EXC</h1><span>Загружаем трассу…</span><progress aria-label="Загрузка" max="1" value="0"></progress><button id="retry" hidden>Повторить загрузку</button></div></div>
+<script>window.trackPack={"assets":{"#asset":{"file":"stadium-22eb657bf3c8.bin","size":23459624},"#field":{"file":"terrain-4ab8e152d158.bin","size":1317510},"#extra0":{"file":"sky-7db00a3e6539.bin","size":2004884},"#extra1":{"file":"mud-e4ced7e35ae1.bin","size":366534},"#extra2":{"file":"track-3f6a2783fec3.bin","size":454607}},"script":"ktm-de019abebf77.js"}</script>
+<script src="load-60a900d5cea1.js"></script>
+</body></html>
